@@ -194,6 +194,50 @@ void menuShowGenreDariFilm(ListFilm LF, ListGenre LG) {
     showGenreDariFilm(LF, LG, id);
 }
 
+void menuDeleteGenre(ListGenre &LG) {
+    cout << "=== Delete Data Genre ===" << endl;
+    string id;
+    cout << "ID Genre yang dihapus  : ";
+    cin >> id;
+    int relasiTerhapus;
+    if (deleteGenre(LG, id, relasiTerhapus) == 0) {
+        cout << "Genre " << id << " berhasil dihapus beserta " << relasiTerhapus << " relasinya." << endl;
+    } else {
+        cout << "Genre dengan ID " << id << " tidak ditemukan." << endl;
+    }
+}
+
+void menuShowFilmDariGenre(ListGenre LG) {
+    cout << "=== Show Data Film dari Genre Tertentu ===" << endl;
+    string id;
+    cout << "ID Genre : ";
+    cin >> id;
+    showFilmDariGenre(LG, id);
+}
+
+void menuEditRelasi(ListGenre &LG, ListFilm LF) {
+    cout << "=== Edit Relasi ===" << endl;
+    string idGenre, idFilmLama, idFilmBaru;
+    cout << "ID Genre     : ";
+    cin >> idGenre;
+    cout << "ID Film lama : ";
+    cin >> idFilmLama;
+    cout << "ID Film baru : ";
+    cin >> idFilmBaru;
+    int hasil = editRelasi(LG, LF, idGenre, idFilmLama, idFilmBaru);
+    if (hasil == 0) {
+        cout << "Relasi berhasil diubah." << endl;
+    } else if (hasil == 1) {
+        cout << "Genre dengan ID " << idGenre << " tidak ditemukan." << endl;
+    } else if (hasil == 2) {
+        cout << "Genre " << idGenre << " tidak berelasi dengan film " << idFilmLama << "." << endl;
+    } else if (hasil == 3) {
+        cout << "Film dengan ID " << idFilmBaru << " tidak ditemukan." << endl;
+    } else {
+        cout << "Gagal, film " << idFilmBaru << " sudah berelasi dengan genre " << idGenre << "." << endl;
+    }
+}
+
 void isiDataContoh(ListFilm &LF, ListGenre &LG) {
     insertLastGenre(LG, {"GN01", "Aksi", "Film penuh adegan laga", 0, 0});
     insertLastGenre(LG, {"GN02", "Komedi", "Film yang mengundang tawa", 0, 0});
@@ -224,9 +268,12 @@ int main() {
         cout << "===== SISTEM PENGELOLAAN DATA FILM DAN GENRE BIOSKOP =====" << endl;
         cout << "1.  Insert data genre" << endl;
         cout << "2.  Insert relasi" << endl;
+        cout << "3.  Delete data genre" << endl;
         cout << "4.  Find data genre" << endl;
         cout << "5.  Find relasi" << endl;
         cout << "6.  Show all data di List Genre" << endl;
+        cout << "7.  Show data film dari genre tertentu" << endl;
+        cout << "10. Edit relasi" << endl;
         cout << "11. Insert data film" << endl;
         cout << "12. Delete data film" << endl;
         cout << "13. Delete relasi" << endl;
@@ -247,9 +294,12 @@ int main() {
         switch (pilihan) {
             case 1: menuInsertGenre(LG); break;
             case 2: menuInsertRelasi(LG, LF); break;
+            case 3: menuDeleteGenre(LG); break;
             case 4: menuFindGenre(LG); break;
             case 5: menuFindRelasi(LG); break;
             case 6: menuShowAllGenre(LG); break;
+            case 7: menuShowFilmDariGenre(LG); break;
+            case 10: menuEditRelasi(LG, LF); break;
             case 11: menuInsertFilm(LF); break;
             case 12: menuDeleteFilm(LF, LG); break;
             case 13: menuDeleteRelasi(LG); break;

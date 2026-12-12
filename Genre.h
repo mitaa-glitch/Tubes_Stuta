@@ -39,5 +39,8 @@ adrRelasi findRelasi(adrGenre G, string idFilm);
 int insertRelasi(ListGenre &LG, ListFilm LF, string idGenre, string idFilm);
 void tampilGenre(adrGenre G);
 void showAllGenre(ListGenre L);
+int deleteGenre(ListGenre &LG, string idGenre, int &relasiTerhapus);
+void showFilmDariGenre(ListGenre LG, string idGenre);
+int editRelasi(ListGenre &LG, ListFilm LF, string idGenre, string idFilmLama, string idFilmBaru);
 
 #endif

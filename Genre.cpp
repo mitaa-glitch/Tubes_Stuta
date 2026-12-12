@@ -111,3 +111,72 @@ void showAllGenre(ListGenre L) {
         P = P->next;
     }
 }
+
+int deleteGenre(ListGenre &LG, string idGenre, int &relasiTerhapus) {
+    relasiTerhapus = 0;
+    adrGenre prec = NULL;
+    adrGenre G = LG.first;
+    while (G != NULL && G->info.idGenre != idGenre) {
+        prec = G;
+        G = G->next;
+    }
+    if (G == NULL) {
+        return 1;
+    }
+
+    while (G->relasi.first != NULL) {
+        adrRelasi R = G->relasi.first;
+        G->relasi.first = R->next;
+        delete R;
+        relasiTerhapus++;
+    }
+
+    if (prec == NULL) {
+        LG.first = G->next;
+    } else {
+        prec->next = G->next;
+    }
+    delete G;
+    return 0;
+}
+
+void showFilmDariGenre(ListGenre LG, string idGenre) {
+    adrGenre G = findGenre(LG, idGenre);
+    if (G == NULL) {
+        cout << "Genre dengan ID " << idGenre << " tidak ditemukan." << endl;
+        return;
+    }
+    cout << "Genre : " << G->info.namaGenre << " (" << G->info.idGenre << ")" << endl;
+    if (G->relasi.first == NULL) {
+        cout << "Genre ini belum memiliki film." << endl;
+        return;
+    }
+    adrRelasi R = G->relasi.first;
+    while (R != NULL) {
+        cout << endl;
+        tampilFilm(R->film);
+        R = R->next;
+    }
+}
+
+
+int editRelasi(ListGenre &LG, ListFilm LF, string idGenre, string idFilmLama, string idFilmBaru) {
+    adrGenre G = findGenre(LG, idGenre);
+    if (G == NULL) {
+        return 1;
+    }
+    adrRelasi R = findRelasi(G, idFilmLama);
+    if (R == NULL) {
+        return 2;
+    }
+    adrFilm F = findFilm(LF, idFilmBaru);
+    if (F == NULL) {
+        return 3;
+    }
+    if (findRelasi(G, idFilmBaru) != NULL) {
+        return 4;
+    }
+    G->info.totalDurasi = G->info.totalDurasi - R->film->info.durasi + F->info.durasi;
+    R->film = F;
+    return 0;
+}
