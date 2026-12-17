@@ -1,7 +1,7 @@
 #ifndef GENRE_H
 #define GENRE_H
 
-#include "film.h"
+#include "Film.h"
 
 struct Genre {
     string idGenre;
@@ -42,5 +42,7 @@ void showAllGenre(ListGenre L);
 int deleteGenre(ListGenre &LG, string idGenre, int &relasiTerhapus);
 void showFilmDariGenre(ListGenre LG, string idGenre);
 int editRelasi(ListGenre &LG, ListFilm LF, string idGenre, string idFilmLama, string idFilmBaru);
+void showGenreBesertaFilm(ListGenre LG);
+void countRelasiGenre(ListGenre LG);
 
 #endif

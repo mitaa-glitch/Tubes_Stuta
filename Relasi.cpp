@@ -1,4 +1,4 @@
-#include "relasi.h"
+#include "Relasi.h"
 
 bool hapusRelasiDariGenre(adrGenre G, string idFilm) {
     adrRelasi R = G->relasi.first;
@@ -107,4 +107,29 @@ void showGenreDariFilm(ListFilm LF, ListGenre LG, string idFilm) {
     if (jumlah == 0) {
         cout << "Film ini belum berelasi dengan genre mana pun." << endl;
     }
+}
+
+int countRelasiFilm(ListGenre LG, string idFilm) {
+    int jumlah = 0;
+    adrGenre G = LG.first;
+    while (G != NULL) {
+        if (findRelasi(G, idFilm) != NULL) {
+            jumlah++;
+        }
+        G = G->next;
+    }
+    return jumlah;
+}
+
+int countFilmTanpaRelasi(ListFilm LF, ListGenre LG) {
+    int jumlah = 0;
+    adrFilm P = LF.first;
+    while (P != NULL) {
+        if (countRelasiFilm(LG, P->info.idFilm) == 0) {
+            jumlah++;
+            cout << jumlah << ". " << P->info.idFilm << " | " << P->info.judul << endl;
+        }
+        P = P->next;
+    }
+    return jumlah;
 }

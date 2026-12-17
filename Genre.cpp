@@ -1,4 +1,4 @@
-#include "genre.h"
+#include "Genre.h"
 
 void createListGenre(ListGenre &L) {
     L.first = NULL;
@@ -179,4 +179,54 @@ int editRelasi(ListGenre &LG, ListFilm LF, string idGenre, string idFilmLama, st
     G->info.totalDurasi = G->info.totalDurasi - R->film->info.durasi + F->info.durasi;
     R->film = F;
     return 0;
+}
+
+void showGenreBesertaFilm(ListGenre LG) {
+    if (LG.first == NULL) {
+        cout << "List Genre masih kosong." << endl;
+        return;
+    }
+    adrGenre G = LG.first;
+    while (G != NULL) {
+        tampilGenre(G);
+        if (G->relasi.first == NULL) {
+            cout << "Film         : belum ada film" << endl;
+        } else {
+            cout << "Daftar Film  :" << endl;
+            adrRelasi R = G->relasi.first;
+            int no = 1;
+            while (R != NULL) {
+                cout << "  " << no << ". " << R->film->info.idFilm
+                     << " | " << R->film->info.judul
+                     << " | " << R->film->info.sutradara
+                     << " | " << R->film->info.durasi << " menit"
+                     << " | " << R->film->info.tahunRilis
+                     << " | rating " << R->film->info.rating << endl;
+                R = R->next;
+                no++;
+            }
+        }
+        cout << string(60, '-') << endl;
+        G = G->next;
+    }
+}
+
+void countRelasiGenre(ListGenre LG) {
+    if (LG.first == NULL) {
+        cout << "List Genre masih kosong." << endl;
+        return;
+    }
+    cout << left << setw(8) << "ID" << setw(14) << "Nama" << "Jumlah Relasi" << endl;
+    cout << string(40, '-') << endl;
+    adrGenre G = LG.first;
+    while (G != NULL) {
+        int jumlah = 0;
+        adrRelasi R = G->relasi.first;
+        while (R != NULL) {
+            jumlah++;
+            R = R->next;
+        }
+        cout << left << setw(8) << G->info.idGenre << setw(14) << G->info.namaGenre << jumlah << endl;
+        G = G->next;
+    }
 }
