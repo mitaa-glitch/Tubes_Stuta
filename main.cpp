@@ -13,16 +13,39 @@ Film inputFilm() {
     getline(cin, f.sutradara);
     do {
         cout << "Durasi (menit)         : ";
-        cin >> f.durasi;
+        if (!(cin >> f.durasi)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            f.durasi = 0;
+            cout << "Durasi harus berupa angka." << endl;
+            continue;
+        }
         if (f.durasi <= 0) {
             cout << "Durasi harus lebih dari 0." << endl;
         }
     } while (f.durasi <= 0);
-    cout << "Tahun Rilis            : ";
-    cin >> f.tahunRilis;
+    do {
+        cout << "Tahun Rilis            : ";
+        if (!(cin >> f.tahunRilis)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            f.tahunRilis = 0;
+            cout << "Tahun harus berupa angka." << endl;
+            continue;
+        }
+        if (f.tahunRilis <= 0) {
+            cout << "Tahun harus lebih dari 0." << endl;
+        }
+    } while (f.tahunRilis <= 0);
     do {
         cout << "Rating (0 sampai 10)   : ";
-        cin >> f.rating;
+        if (!(cin >> f.rating)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            f.rating = -1;
+            cout << "Rating harus berupa angka." << endl;
+            continue;
+        }
         if (f.rating < 0 || f.rating > 10) {
             cout << "Rating harus 0 sampai 10." << endl;
         }
@@ -268,20 +291,50 @@ void menuEditRelasi(ListGenre &LG, ListFilm LF) {
 }
 
 void isiDataContoh(ListFilm &LF, ListGenre &LG) {
-    insertLastGenre(LG, {"GN01", "Aksi", "Film penuh adegan laga", 0, 0});
-    insertLastGenre(LG, {"GN02", "Komedi", "Film yang mengundang tawa", 0, 0});
-    insertLastGenre(LG, {"GN03", "Horor", "Film bernuansa menyeramkan", 0, 0});
-    insertLastGenre(LG, {"GN04", "Romantis", "Film bertema percintaan", 0, 0});
-    insertLastFilm(LF, {"FL01", "The Raid", "Gareth Evans", 101, 2011, 7.6f});
-    insertLastFilm(LF, {"FL02", "Agak Laen", "Muhadkly Acho", 119, 2024, 8.0f});
-    insertLastFilm(LF, {"FL03", "Pengabdi Setan", "Joko Anwar", 107, 2017, 6.5f});
-    insertLastFilm(LF, {"FL04", "Dilan 1990", "Fajar Bustomi", 110, 2018, 6.7f});
-    insertLastFilm(LF, {"FL05", "Laskar Pelangi", "Riri Riza", 124, 2008, 7.7f});
-    insertRelasi(LG, LF, "GN01", "FL01");
-    insertRelasi(LG, LF, "GN02", "FL02");
-    insertRelasi(LG, LF, "GN03", "FL02");
-    insertRelasi(LG, LF, "GN03", "FL03");
-    insertRelasi(LG, LF, "GN04", "FL04");
+    Genre dataGenre[] = {
+        {"GN01", "Aksi",         "Film penuh adegan laga",            0, 0},
+        {"GN02", "Komedi",       "Film yang mengundang tawa",         0, 0},
+        {"GN03", "Romantis",     "Film bertema percintaan",           0, 0},
+        {"GN04", "Animasi",      "Film berbasis gambar animasi",      0, 0},
+        {"GN05", "Fantasi",      "Film dengan dunia imajinatif",      0, 0},
+        {"GN06", "Musikal",      "Film dengan lagu dan tarian",       0, 0},
+        {"GN07", "Petualangan",  "Film perjalanan dan penjelajahan",  0, 0},
+        {"GN08", "Fiksi Ilmiah", "Film bertema sains dan masa depan", 0, 0},
+        {"GN09", "Drama",        "Film dengan alur emosional",        0, 0}
+    };
+
+    Film dataFilm[] = {
+        {"FL01", "Frozen",                  "Chris Buck dan Jennifer Lee",  102, 2013, 7.4f},
+        {"FL02", "Beauty and the Beast",    "Gary Trousdale dan Kirk Wise",  84, 1991, 8.0f},
+        {"FL03", "Aladdin",                 "Ron Clements dan John Musker",  90, 1992, 8.0f},
+        {"FL04", "Inception",               "Christopher Nolan",            148, 2010, 8.8f},
+        {"FL05", "Dune",                    "Denis Villeneuve",             155, 2021, 8.0f},
+        {"FL06", "Ghostbusters: Afterlife", "Jason Reitman",                124, 2021, 6.9f},
+        {"FL07", "The Notebook",            "Nick Cassavetes",              123, 2004, 7.8f},
+        {"FL08", "Fantastic Beasts and Where to Find Them", "David Yates",  132, 2016, 7.2f},
+        {"FL09", "Laskar Pelangi",          "Riri Riza",                    124, 2008, 7.8f}
+    };
+
+    string relasi[][2] = {
+        {"GN04", "FL01"}, {"GN05", "FL01"}, {"GN06", "FL01"}, {"GN07", "FL01"},
+        {"GN04", "FL02"}, {"GN05", "FL02"}, {"GN06", "FL02"}, {"GN03", "FL02"},
+        {"GN04", "FL03"}, {"GN05", "FL03"}, {"GN06", "FL03"}, {"GN07", "FL03"},
+        {"GN01", "FL04"}, {"GN08", "FL04"},
+        {"GN08", "FL05"}, {"GN07", "FL05"}, {"GN09", "FL05"},
+        {"GN02", "FL06"}, {"GN05", "FL06"}, {"GN08", "FL06"}, {"GN07", "FL06"},
+        {"GN03", "FL07"}, {"GN09", "FL07"},
+        {"GN05", "FL08"}, {"GN07", "FL08"}
+    };
+
+    for (Genre &g : dataGenre) {
+        insertLastGenre(LG, g);
+    }
+    for (Film &f : dataFilm) {
+        insertLastFilm(LF, f);
+    }
+    for (auto &r : relasi) {
+        insertRelasi(LG, LF, r[0], r[1]);
+    }
     cout << "Data contoh berhasil dimuat." << endl;
 }
 
